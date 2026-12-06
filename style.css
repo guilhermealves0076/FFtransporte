@@ -62,22 +62,142 @@ body {
 }
 
 /* Cabeçalho */
+/* Cabeçalho Escuro, Alinhado e Moderno */
 .header {
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: var(--preto);
   backdrop-filter: blur(12px);
-  border-bottom: 2px solid transparent;
-  border-image: linear-gradient(90deg, var(--vermelho), var(--laranja-energia), var(--vermelho)) 1;
+  border-bottom: 2px solid rgba(255, 30, 39, 0.3);
   position: sticky;
   top: 0;
   z-index: 1000;
-  padding: 14px 0;
-  box-shadow: 0 4px 25px rgba(255, 30, 39, 0.06);
+  padding: 12px 0;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.8);
 }
 
 .nav-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-img {
+  height: 50px;
+  width: 50px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--vermelho);
+  box-shadow: 0 0 15px rgba(255, 30, 39, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.logo-img:hover {
+  transform: scale(1.05);
+}
+
+.logo-text {
+  color: var(--branco);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  background: linear-gradient(90deg, #ffffff, #cbd5e1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Menu de Links no Computador */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: var(--branco);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-menu a:not(.btn-nav):hover,
+.nav-menu a:not(.btn-nav).active {
+  color: var(--vermelho);
+}
+
+.nav-menu .btn-nav {
+  background: linear-gradient(135deg, var(--vermelho), var(--laranja-energia));
+  color: var(--branco);
+  padding: 10px 22px;
+  border-radius: 50px;
+  box-shadow: 0 4px 18px var(--vermelho-glow);
+}
+
+/* Botão dos 3 risquinhos (Hambúrguer) */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--branco);
+  font-size: 1.6rem;
+  cursor: pointer;
+  padding: 8px;
+  transition: color 0.2s;
+}
+
+.menu-toggle:hover {
+  color: var(--vermelho);
+}
+
+/* Responsividade para Telemóveis (Menu recolhido nos 3 risquinhos) */
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: rgba(15, 15, 19, 0.98);
+    backdrop-filter: blur(15px);
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 0;
+    gap: 20px;
+    border-bottom: 2px solid var(--vermelho);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7);
+    
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+  }
+
+  .nav-menu.active {
+    max-height: 350px;
+    opacity: 1;
+  }
+
+  .nav-menu a {
+    color: var(--branco) !important;
+    font-size: 1.1rem;
+  }
+
+  .nav-menu .btn-nav {
+    width: 80%;
+    justify-content: center;
+    text-align: center;
+  }
 }
 
 .logo-img {
