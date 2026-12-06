@@ -90,6 +90,17 @@ body {
   transform: scale(1.05);
 }
 
+/* Botão do Menu Hamburguer (3 risquinhos) */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--preto);
+  font-size: 1.6rem;
+  cursor: pointer;
+  padding: 8px;
+}
+
 .nav-menu {
   display: flex;
   align-items: center;
@@ -571,11 +582,114 @@ body {
   margin-top: 10px;
 }
 
-@media(max-width: 900px) {
+/* Responsividade do Menu Hamburguer para Telemóveis */
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: rgba(18, 18, 22, 0.98);
+    backdrop-filter: blur(15px);
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 0;
+    gap: 20px;
+    border-bottom: 2px solid var(--vermelho);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+    
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+  }
+
+  .nav-menu.active {
+    max-height: 350px;
+    opacity: 1;
+  }
+
+  .nav-menu a {
+    color: var(--branco) !important;
+    font-size: 1.1rem;
+  }
+
+  .nav-menu .btn-nav {
+    width: 80%;
+    justify-content: center;
+    text-align: center;
+  }
+
   .hero-grid, .features-grid, .stats-grid {
     grid-template-columns: 1fr;
   }
   .hero-text h1 {
     font-size: 2.4rem;
   }
+}
+
+/* Cabeçalho Escuro e Elegante */
+.header {
+  background-color: var(--preto);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid rgba(255, 30, 39, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 16px 0;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.8);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: var(--branco);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-menu a:not(.btn-nav):hover,
+.nav-menu a:not(.btn-nav).active {
+  color: var(--vermelho);
+}
+
+/* Espaçamento perfeito para o Banner da página */
+.page-banner {
+  background: radial-gradient(circle at 50% 50%, #3d070c 0%, #160508 50%, var(--preto) 90%);
+  color: var(--branco);
+  padding: 70px 20px;
+  text-align: center;
+  border-bottom: 2px solid rgba(255, 30, 39, 0.3);
+}
+
+.page-banner h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.page-banner h1 span {
+  background: linear-gradient(90deg, #ff2a35, #ff8800);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.page-banner p {
+  color: #cbd5e1;
+  font-size: 1.05rem;
+  max-width: 650px;
+  margin: 0 auto;
 }
