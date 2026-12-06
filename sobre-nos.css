@@ -1,0 +1,153 @@
+.page-banner {
+  background: radial-gradient(circle at 50% 50%, #3d070c 0%, #160508 50%, var(--preto) 90%);
+  color: var(--branco);
+  padding: 90px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 2px solid rgba(255, 30, 39, 0.3);
+}
+
+.page-banner h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.page-banner h1 span {
+  background: linear-gradient(90deg, #ff2a35, #ff8800);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.page-banner p {
+  color: #cbd5e1;
+  font-size: 1.15rem;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.institucional-detalhada {
+  padding: 95px 0;
+  background: radial-gradient(circle at 10% 20%, #121216 0%, #09090b 100%);
+  color: var(--branco);
+}
+
+.inst-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 60px;
+  background: linear-gradient(145deg, #1c1c24, #121217);
+  padding: 50px;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 75, 43, 0.25);
+  border-left: 6px solid var(--vermelho);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  position: relative;
+}
+
+.inst-row.reverse {
+  flex-direction: row-reverse;
+  border-left: 1px solid rgba(255, 75, 43, 0.25);
+  border-right: 6px solid var(--laranja-energia);
+}
+
+.inst-row:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 50px rgba(255, 30, 39, 0.25);
+  border-color: rgba(255, 123, 0, 0.5);
+}
+
+.inst-icon-box {
+  width: 85px;
+  height: 85px;
+  background: linear-gradient(135deg, var(--vermelho), var(--laranja-energia));
+  color: var(--branco);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  flex-shrink: 0;
+  box-shadow: 0 10px 25px var(--vermelho-glow);
+}
+
+.inst-content {
+  flex: 1;
+}
+
+.inst-content h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  color: var(--branco);
+}
+
+.inst-destaque {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ff8566;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.inst-content p {
+  color: #cbd5e1;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.valores-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.valor-card {
+  background: rgba(255, 255, 255, 0.04);
+  padding: 28px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.valor-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--laranja-energia);
+  background: rgba(255, 123, 0, 0.06);
+}
+
+.valor-card h3 {
+  font-size: 1.15rem;
+  color: var(--branco);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.valor-card h3 i {
+  color: var(--laranja-energia);
+  font-size: 1.3rem;
+}
+
+.valor-card p {
+  font-size: 0.98rem;
+  color: #94a3b8;
+}
+
+@media(max-width: 860px) {
+  .inst-row, .inst-row.reverse {
+    flex-direction: column;
+    padding: 30px 20px;
+    border-left: 6px solid var(--vermelho);
+    border-right: none;
+  }
+  .valores-grid {
+    grid-template-columns: 1fr;
+  }
+}

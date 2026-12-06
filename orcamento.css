@@ -1,0 +1,118 @@
+.orcamento-page-section {
+  padding: 90px 0;
+  background: radial-gradient(circle at 10% 20%, #121216 0%, #09090b 100%);
+  color: var(--branco);
+}
+
+.orcamento-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.form-card {
+  background: linear-gradient(145deg, #1c1c24, #121217);
+  padding: 45px;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 75, 43, 0.25);
+  border-top: 6px solid var(--vermelho);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-card:hover {
+  box-shadow: 0 20px 50px rgba(255, 30, 39, 0.2);
+  border-color: rgba(255, 123, 0, 0.4);
+}
+
+.form-card h3 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 26px;
+  color: var(--branco);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 14px;
+}
+
+.form-card h3 i {
+  color: var(--vermelho);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  color: #cbd5e1;
+}
+
+.form-group label i {
+  color: var(--laranja-energia);
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  font-size: 0.98rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--branco);
+  transition: all 0.25s ease;
+}
+
+.form-group input::placeholder,
+.form-group select option {
+  color: #71717a;
+  background-color: #121217;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--laranja-energia);
+  box-shadow: 0 0 0 4px rgba(255, 123, 0, 0.15);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.detalhes-extras {
+  background-color: rgba(255, 255, 255, 0.03);
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  margin-bottom: 20px;
+}
+
+.row-dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.btn-full {
+  width: 100%;
+  margin-top: 10px;
+  justify-content: center;
+}
+
+.hidden {
+  display: none;
+}
+
+@media(max-width: 900px) {
+  .orcamento-layout {
+    grid-template-columns: 1fr;
+  }
+}

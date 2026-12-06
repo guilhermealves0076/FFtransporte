@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orçamento e Atendimento WhatsApp — FF Transporte</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="orcamento.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="orcamento-page">
+
+  <header class="header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo-link">
+        <img src="imagens/logo.jpg.jpg" alt="Logo FF Transporte" class="logo-img">
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html"><i class="fa-solid fa-house"></i> Início</a>
+        <a href="sobre-nos.html"><i class="fa-solid fa-truck-fast"></i> Sobre Nós</a>
+        <a href="orcamento.html" class="btn-nav active"><i class="fa-solid fa-calculator"></i> Orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Calculadora de <span>Orçamento</span></h1>
+      <p>Preencha os dados abaixo. Ao concluir, você será conectado diretamente à nossa equipe operacional pelo WhatsApp.</p>
+    </div>
+  </section>
+
+  <section class="orcamento-page-section">
+    <div class="container">
+      <div class="orcamento-layout" style="grid-template-columns: 1fr; max-width: 780px; margin: 0 auto;">
+        
+        <form id="form-orcamento" class="form-card">
+          <h3><i class="fa-solid fa-route"></i> Dados do Cliente e da Mercadoria</h3>
+          
+          <div class="form-group">
+            <label for="nome-cliente"><i class="fa-solid fa-user"></i> Seu Nome Completo</label>
+            <input type="text" id="nome-cliente" placeholder="Digite seu nome completo" required>
+          </div>
+
+          <div class="form-group">
+            <label for="tel-cliente"><i class="fa-solid fa-phone"></i> Número de Telefone</label>
+            <input type="tel" id="tel-cliente" placeholder="Ex: (11) 98888-7777" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email-cliente"><i class="fa-solid fa-envelope"></i> Seu E-mail</label>
+            <input type="email" id="email-cliente" placeholder="Ex: seuemail@dominio.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="local-coleta"><i class="fa-solid fa-location-dot"></i> Endereço de Coleta (Retirada)</label>
+            <input type="text" id="local-coleta" placeholder="Ex: Rua Kenkiti Shimomoto, 1150" required>
+          </div>
+
+          <div class="form-group">
+            <label for="tipo-coleta"><i class="fa-solid fa-building"></i> Tipo de local da coleta</label>
+            <select id="tipo-coleta" required>
+              <option value="" disabled selected>Selecione o tipo de local...</option>
+              <option value="Casa">Casa</option>
+              <option value="Prédio">Prédio</option>
+              <option value="Mercado">Mercado</option>
+            </select>
+          </div>
+
+          <div id="detalhes-coleta-container" class="hidden detalhes-extras">
+            <div class="form-group sub-grupo" id="grupo-coleta-casa" style="display:none;">
+              <label for="num-casa-coleta">Número da Casa (Retirada):</label>
+              <input type="text" id="num-casa-coleta" placeholder="Ex: 1150">
+            </div>
+            <div class="form-group sub-grupo" id="grupo-coleta-predio" style="display:none;">
+              <div class="row-dupla">
+                <div>
+                  <label for="torre-coleta">Torre / Bloco:</label>
+                  <input type="text" id="torre-coleta" placeholder="Ex: Torre A">
+                </div>
+                <div>
+                  <label for="ap-coleta">Número da Porta / Ap:</label>
+                  <input type="text" id="ap-coleta" placeholder="Ex: Apto 42">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="local-entrega"><i class="fa-solid fa-map-pin"></i> Endereço de Entrega (Destino)</label>
+            <input type="text" id="local-entrega" placeholder="Ex: Av. Corifeu de Azevedo Marques, 3000" required>
+          </div>
+
+          <div class="form-group">
+            <label for="tipo-entrega"><i class="fa-solid fa-building-user"></i> Tipo de local da entrega</label>
+            <select id="tipo-entrega" required>
+              <option value="" disabled selected>Selecione o tipo de local...</option>
+              <option value="Casa">Casa</option>
+              <option value="Prédio">Prédio</option>
+              <option value="Mercado">Mercado</option>
+            </select>
+          </div>
+
+          <div id="detalhes-entrega-container" class="hidden detalhes-extras">
+            <div class="form-group sub-grupo" id="grupo-entrega-casa" style="display:none;">
+              <label for="num-casa-entrega">Número da Casa (Entrega):</label>
+              <input type="text" id="num-casa-entrega" placeholder="Ex: 3000">
+            </div>
+            <div class="form-group sub-grupo" id="grupo-entrega-predio" style="display:none;">
+              <div class="row-dupla">
+                <div>
+                  <label for="torre-entrega">Torre / Bloco:</label>
+                  <input type="text" id="torre-entrega" placeholder="Ex: Torre B">
+                </div>
+                <div>
+                  <label for="ap-entrega">Número da Porta / Ap:</label>
+                  <input type="text" id="ap-entrega" placeholder="Ex: Apto 101">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="desc-mercadoria"><i class="fa-solid fa-box"></i> O que é a mercadoria</label>
+            <input type="text" id="desc-mercadoria" placeholder="Ex: Máquina de lavar roupas, Caixas, etc." required>
+          </div>
+
+          <div class="form-group">
+            <label for="qtd-mercadoria"><i class="fa-solid fa-boxes-stacked"></i> Quantidade e especificações</label>
+            <input type="text" id="qtd-mercadoria" placeholder="Ex: 2 itens (1 Máquina de lavar e 1 Geladeira)" required>
+          </div>
+
+          <button type="submit" class="btn-primary btn-full" style="background: linear-gradient(135deg, #25d366, #128c7e); box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35);">
+            <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i> Enviar Orçamento para o WhatsApp
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <img src="imagens/logo.jpg.jpg" alt="FF Transporte" class="footer-logo">
+        <p>Agilidade • Segurança • Compromisso Tecnológico</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="sobre-nos.html">Sobre Nós</a>
+        <a href="orcamento.html">Orçamento</a>
+      </div>
+      <small>&copy; 2026 FF Transporte. Todos os direitos reservados.</small>
+    </div>
+  </footer>
+
+  <script src="orcamento.js"></script>
+</body>
+</html>
